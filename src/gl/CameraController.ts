@@ -8,8 +8,8 @@ export class CameraController {
   resize(w: number, h: number, stacked: boolean) {
     const a = w / h
     this.camera.aspect = a
-    this.fit = stacked ? Math.min(0.95 * a, 0.53) : Math.min(0.526 * a, 0.89)
-    this.origin.set(stacked ? 0.5 : 0.716, stacked ? 0.315 : 0.495)
+    this.fit = stacked ? Math.min(0.968 * a, 0.52) : Math.min(0.52 * a, 0.885)
+    this.origin.set(stacked ? 0.5 : 0.716, stacked ? 0.33 : 0.488)
   }
   update(dt: number, scroll: number, time: number, mesh: T.Points) {
     const c = this.camera
@@ -22,17 +22,17 @@ export class CameraController {
       c.aspect,
       1,
       (0.5 - this.origin.x) * (1 - scroll) * c.aspect,
-      0.5 - this.origin.y + scroll * 0.24,
+      0.5 - this.origin.y + scroll * 0.115,
       c.aspect,
       1,
     )
     c.updateMatrixWorld()
     mesh.rotation.set(
-      0.18 + 0.085 * Math.sin(time * 0.23) + scroll * 0.72,
-      -0.23 + 0.14 * Math.sin(time * 0.21) + scroll * 0.9,
+      0.18 + 0.085 * Math.sin(time * 0.23) + scroll * 1.13,
+      -0.23 + 0.14 * Math.sin(time * 0.21) + scroll * 1.24,
       0.52 + Math.sin(time * 0.16) * 0.12 - scroll * 1.3,
     )
-    mesh.scale.setScalar(1 + scroll * 0.22)
+    mesh.scale.setScalar(1 + scroll * scroll * 1.08)
     mesh.updateMatrixWorld()
   }
 }

@@ -6,7 +6,7 @@ vec2 spine(float a){
  return vec2(1.+.118*cos(3.*a-.8)+.065*sin(2.*a+.4),.35*sin(2.*a+.6)-.16*cos(3.*a));
 }
 float roll(float a){return 1.5*a+.42*sin(2.*a-.2)+.55;}
-vec2 axes(float a){return vec2(.49+.105*sin(3.*a+1.),.215+.06*cos(2.*a-.5));}
+vec2 axes(float a){return vec2(.49+.105*sin(3.*a+1.),.249+.065*cos(2.*a-.5));}
 float pleat(float a,float b){return 1.+.115*sin(4.*b-3.*a)+.045*sin(8.*b-5.*a+.9);}
 vec3 sweep(float a,float b){
  vec2 rz=spine(a)+rot(roll(a))*(axes(a)*vec2(cos(b),sin(b))*pleat(a,b));
@@ -77,33 +77,46 @@ void main(){
  float r=state.w,k=data.w,f=position.z;
  vec3 n=data.xyz;
  vec3 p=state.xyz;
- float loose=pow(r,12.);
+ // A compact core, an inner grain layer and sparse suspended points.
+ float loose=pow(r,16.);
  float phase=k*54.+r*491.;
- float spread=.001+.37*loose;
  vec3 dir=vec3(sin(phase),cos(phase*1.61),sin(phase*2.35));
- p+=spread*(n*(.35+.65*sin(phase+clockTime*.36))+dir*.34);
- float enter=smoothstep(.0,.68,progress-.32*k);
- float scatter=1.-enter+scroll*scroll*.48;
- p+=scatter*(dir*(1.+r*2.)+.5*n);
- float spin=scatter*(k+.4)*1.5;
+ float shell=.002+.045*r*r;
+ p+=n*(.003-shell*(.5+.5*dir.y)+loose*.33*(.42+.58*sin(phase+clockTime*.36)))+dir*(.002+.13*loose);
+ // The sweep reaches each angular sector at a different time.
+ float enter=1.;
+ if(progress<1.){
+ float arrival=clamp(.15+.085*p.y-.074*p.x+.105*r,0.,.39);
+ enter=smoothstep(0.,.61,progress-arrival);
+ }
+ float scatter=1.-enter;
+ float dissolve=smoothstep(.28,.95,scroll);
+ if(scatter+dissolve>0.){
+ float spin=scatter*(1.9+r*.68)+dissolve*(.55+.21*p.y);
  p.xy=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*p.xy;
+ p+=scatter*(dir*(.55+r*1.7)+n*.65)+dissolve*(dir*.26+.4*n);
+ }
  vec4 mv=modelViewMatrix*vec4(p,1.);
  gl_Position=projectionMatrix*mv;
  vec3 normal=normalMatrix*n;
  float view=dot(normal,normalize(-mv.xyz));
- float rim=pow(1.-clamp(abs(view),0.,1.),2.);
- float light=max(0.,dot(normal,vec3(-.44,.78,.44)));
- float key=pow(light,4.);
- float shine=pow(max(0.,dot(normal,vec3(.83,-.35,.43))),8.);
- float face=smoothstep(-.3,.24,view);
- float depth=clamp(.65+.43*(modelViewMatrix*vec4(state.xyz,0.)).z,.23,1.1);
- float lum=(.12+.40*light+.66*key+.56*shine+.22*rim)*(.20+.80*face)*depth;
- float spark=smoothstep(.952,1.,k);
- float thread=.55+.45*pow(.5+.5*sin(f*238.761),2.);
- float brightness=(lum*thread*(.55+k)+.185*spark+.11*loose)*mix(.14,1.,enter)*smoothstep(0.,.26,progress);
- vec3 silver=mix(vec3(.83,.86,.96),vec3(1.,.99,.98),light);
- tint=mix(silver,vec3(.65,.55,1.),.58*smoothstep(.972,1.,r))*brightness*boost;
- gl_PointSize=clamp(pointScale*(.75+.51*k+.37*spark)*8./max(1.,-mv.z),1.,15.);
+ float face=smoothstep(-.17,.27,view);
+ float depth=smoothstep(-.83,.69,mv.z-modelViewMatrix[3].z);
+ float light=max(0.,dot(normal,vec3(-.54,.63,.55)));
+ float fill=max(0.,dot(normal,vec3(.82,-.51,.25)));
+ float key=light*light;
+ float shine=fill*fill;shine*=shine;
+ float strip=1.-smoothstep(.0,.32,abs(normal.y-.34*normal.x+.22));
+ float edge=smoothstep(0.,.32,abs(view));
+ float spark=smoothstep(.945,1.,k);
+ float thread=.76+.24*cos(f*163.36);
+ float lum=(.218+.42*key+.56*key*key+.68*shine+.22*strip)*(.08+.92*face);
+ lum*=mix(.32,1.22,depth)*(.4+.60*edge);
+ float brightness=(lum*thread*(.47+k)+.25*spark*(.35+.65*depth)+.07*loose);
+ brightness*=mix(.085,1.,enter)*smoothstep(0.,.20,progress);
+ vec3 silver=mix(vec3(.49,.53,.74),vec3(1.,.992,.967),clamp(.20+key+.46*depth,0.,1.));
+ tint=mix(silver,vec3(.70,.61,1.),.57*smoothstep(.969,1.,r))*brightness*boost;
+ gl_PointSize=clamp(pointScale*(.72+.44*k+.4*spark+.15*depth)*8./max(1.,-mv.z),1.,15.);
 }`
 export const fragment = `
 varying mediump vec3 tint;

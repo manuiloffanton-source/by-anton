@@ -1,0 +1,139 @@
+{
+  "browser": "158.0.8127.108",
+  "desktop": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      2880,
+      1800
+    ],
+    "dpr": 2,
+    "played": [
+      "./edition/tish.mp4",
+      "./edition/spectre.mp4",
+      "./edition/orb.mp4",
+      "./edition/noir.mp4"
+    ],
+    "playingAtEnd": 0,
+    "overflow": 0,
+    "footerVisible": true,
+    "frameMs": {
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291
+    },
+    "avgFPS": 59.91645150498803,
+    "samples": [
+      {
+        "section": "transition",
+        "fps": 60,
+        "p95": 16.799999999999727,
+        "p99": 16.800000000000182,
+        "intervals": 204,
+        "duration": 3400
+      },
+      {
+        "section": "reel",
+        "fps": 60.0031580609506,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "intervals": 190,
+        "duration": 3166.499999999999
+      },
+      {
+        "section": "about",
+        "fps": 60.00320872773945,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "intervals": 187,
+        "duration": 3116.5
+      },
+      {
+        "section": "work",
+        "fps": 59.88023952095807,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "intervals": 492,
+        "duration": 8216.400000000001
+      },
+      {
+        "section": "servicesContact",
+        "fps": 59.8183295177609,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000291,
+        "intervals": 324,
+        "duration": 5416.399999999998
+      }
+    ],
+    "peakVideo": 2,
+    "errors": []
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      1170,
+      2532
+    ],
+    "dpr": 3,
+    "played": [
+      "./edition/tish.mp4",
+      "./edition/orb.mp4"
+    ],
+    "playingAtEnd": 0,
+    "overflow": 0,
+    "footerVisible": true,
+    "frameMs": {
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000109
+    },
+    "avgFPS": 59.87382352436955,
+    "samples": [
+      {
+        "section": "transition",
+        "fps": 59.417532562564034,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "intervals": 203,
+        "duration": 3416.4999999999995
+      },
+      {
+        "section": "reel",
+        "fps": 60.003158060950575,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182,
+        "intervals": 190,
+        "duration": 3166.5
+      },
+      {
+        "section": "about",
+        "fps": 60.00128344991336,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "intervals": 187,
+        "duration": 3116.6000000000004
+      },
+      {
+        "section": "work",
+        "fps": 60.001947324862456,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "intervals": 493,
+        "duration": 8216.400000000001
+      },
+      {
+        "section": "servicesContact",
+        "fps": 59.8183295177609,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "intervals": 324,
+        "duration": 5416.399999999998
+      }
+    ],
+    "peakVideo": 1,
+    "errors": []
+  }
+}

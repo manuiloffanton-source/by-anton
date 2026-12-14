@@ -26,7 +26,7 @@ export class ParticleSimulation {
       const a = (Math.floor(patch / rows) + random()) / cols,
         b = ((patch % rows) + random()) / rows,
         j = random()
-      const strand = (Math.floor(b * 152) + 0.064 * j + 0.87 * random() ** 6) / 152
+      const strand = (Math.floor(b * 152) + 0.075 * j + 0.9 * random() ** 3) / 152
       data.set([a, strand, random(), random()], i * 4)
       coords.set([((i % n) + 0.5) / n, (Math.floor(i / n) + 0.5) / n, strand], i * 3)
     }

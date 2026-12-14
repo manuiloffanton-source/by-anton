@@ -1,0 +1,29 @@
+{
+  "elapsedMs": 60014.3,
+  "css": [
+    1440,
+    900
+  ],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "buffer": [
+    2880,
+    1800
+  ],
+  "dpr": 2,
+  "samples": 4,
+  "sampleBuffers": 1,
+  "particles": 262144,
+  "avgFPS": 60.00240009600383,
+  "frameMs": {
+    "samples": 3600,
+    "p95": 16.700000000004366,
+    "p99": 16.80000000000291
+  },
+  "gpuMs": {
+    "samples": 3600,
+    "p95": 9.866624,
+    "p99": 10.565124
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "browser": "158.0.8127.108"
+}

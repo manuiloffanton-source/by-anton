@@ -41,10 +41,11 @@ export function HeroExperience() {
   const [key, reset] = useState(0)
   const reduced = !!useReducedMotion()
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end 35%'] })
-  const opacity = useTransform(p, [0, 0.17, 0.46], [1, 0.93, 0])
-  const clipPath = useTransform(p, [0.06, 0.48], ['inset(0 0 0% 0)', 'inset(0 0 100% 0)'])
-  const fade = useTransform(p, [0, 0.37, 0.87], [1, 0.76, 0])
-  const y = useTransform(p, [0, 0.48], ['0%', '-12%'])
+  const opacity = useTransform(p, [0, 0.095, 0.36], [1, 0.98, 0])
+  const clipPath = useTransform(p, [0.035, 0.38], ['inset(0 0% 0 0)', 'inset(0 100% 0 0)'])
+  const fade = useTransform(p, [0, 0.34, 0.67, 0.91], [1, 0.95, 0.42, 0])
+  const y = useTransform(p, [0, 0.4], ['0%', '-9%'])
+  const x = useTransform(p, [0, 0.4], ['0%', '-8%'])
   useEffect(() => {
     let alive = true,
       stop: (() => void) | undefined
@@ -88,7 +89,7 @@ export function HeroExperience() {
           )}
           <Preloader ready={ready || reduced} />
         </motion.div>
-        <motion.div className="heroUi" style={reduced ? {} : { opacity, clipPath, y }}>
+        <motion.div className="heroUi" style={reduced ? {} : { opacity, clipPath, y, x }}>
           <div className="brand">
             <MaskedText show={ready} delay={0.66}>
               <Signature />

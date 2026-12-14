@@ -19,95 +19,102 @@ export const services = [
   ['WebGL & 3D', 'Трёхмерные веб-сцены и интерактивные цифровые пространства.'],
   ['Сопровождение', 'Обновление контента, развитие сайта и добавление необходимых функций.'],
 ]
-export const assets = {
-  'noir-hero': {
-    alt: 'Главная страница NOIR с чашкой капучино',
-    width: 1440,
-    height: 900,
-    sizes: [640, 1440, 2880],
-  },
-  'noir-mobile-entry': { alt: 'Первый экран NOIR на смартфоне', width: 780, height: 1380, sizes: [780] },
-  'noir-film': {
-    alt: 'Приготовление кофе в главе «Ритуал тишины»',
-    width: 1440,
-    height: 900,
-    sizes: [640, 1440],
-  },
-  'noir-mobile-film': { alt: 'Глава «Ритуал тишины» на смартфоне', width: 780, height: 1166, sizes: [780] },
-  'noir-craft': {
-    alt: 'Глава NOIR о выборе зерна и способах заваривания',
-    width: 1440,
-    height: 900,
-    sizes: [1440],
-  },
-  'noir-rhythm': {
-    alt: 'Утренний свет в кофейне в главе «Ритм дня»',
-    width: 1440,
-    height: 900,
-    sizes: [1440],
-  },
-  'orb-immersion': {
-    alt: 'Отражающая скульптура ORB в главе Immersion',
-    width: 1440,
-    height: 740,
-    sizes: [640, 1440],
-  },
-  'orb-mobile': { alt: 'ORB в вертикальном формате', width: 780, height: 1394, sizes: [780] },
-  'orb-preview': {
-    alt: 'Серебристая поверхность ORB крупным планом',
-    width: 1440,
-    height: 909,
-    sizes: [640, 1440],
-  },
-  'orb-transformation': {
-    alt: 'Изменение формы ORB в главе Transformation',
-    width: 1440,
-    height: 740,
-    sizes: [640, 1440],
-  },
-  'orb-rebirth': {
-    alt: 'Изогнутая поверхность ORB с золотистыми бликами',
-    width: 1440,
-    height: 740,
-    sizes: [640, 1440],
-  },
-}
-export type Asset = keyof typeof assets
+export type Frame = [file: string, caption: string]
 export interface Project {
+  id: string
   title: string
   category: string
   description: string
   url?: string
   color: string
-  cover: Asset
-  mobile?: Asset
-  detail: Asset
+  light?: boolean
+  atmosphere: string
+  frames: Frame[]
 }
+const base = 'https://manuiloffanton-source.github.io/'
 export const projects: Project[] = [
   {
+    id: 'noir',
     title: 'NOIR COFFEE',
-    category: 'Концепт сайта для кофейни.',
+    category: 'Specialty Coffee / Website Design & Development',
+    url: base + 'noir-coffee-signature/',
+    color: '#231914',
+    atmosphere: 'pour',
     description:
-      'Премиальный сайт кофейни с выразительным визуальным стилем, анимациями и адаптивным интерфейсом.',
-    url: 'https://manuiloffanton-source.github.io/noir-coffee-signature/',
-    color: '#191714',
-    cover: 'noir-hero',
-    mobile: 'noir-mobile-entry',
-    detail: 'noir-film',
+      'Концепт сайта спешелти-кофейни. Витрина меняет ракурс от чашки к барной стойке. В разделе «Ритм дня» можно увидеть зал утром, днём и вечером.',
+    frames: [
+      ['hero', 'Signature Edition'],
+      ['pour', 'Витрина'],
+      ['craft', 'Ремесло'],
+      ['evening', 'Ритм дня'],
+    ],
   },
   {
-    title: 'ORB EXPERIENCE',
-    category: 'WebGL-эксперимент.',
+    id: 'tish',
+    title: 'ТИШЬ',
+    category: 'Architecture / Interactive Website',
+    url: base + 'tish-house/',
+    color: '#dedace',
+    light: true,
+    atmosphere: 'gallery',
     description:
-      'При прокрутке меняются форма объекта, свет и ракурс камеры. В изгибах поверхности движутся отражения, вокруг неё — поле частиц.',
-    color: '#101117',
-    cover: 'orb-immersion',
-    mobile: 'orb-mobile',
-    detail: 'orb-transformation',
+      'Интерактивная прогулка по дому на берегу Байкала. От вида с воды к деталям фасада, от тактильных материалов к плану комнат и движению света.',
+    frames: [
+      ['hero', 'Дом у воды'],
+      ['material', 'Материалы'],
+      ['gallery', 'Галерея'],
+      ['plan', 'Планировка'],
+    ],
+  },
+  {
+    id: 'spectre',
+    title: 'SPECTRE',
+    category: 'Automotive / Website Design & Development',
+    url: base + 'spectre-detailing/',
+    color: '#0b141f',
+    atmosphere: 'split',
+    description:
+      'Концепт сайта детейлинг-ателье. Подвижная граница на фотографии позволяет сравнить покрытие до и после обработки. В галерее можно изучить состав работ для каждого автомобиля.',
+    frames: [
+      ['hero', 'Ателье'],
+      ['split', 'До и после'],
+      ['collection', 'Коллекция'],
+      ['case', 'Porsche 911'],
+    ],
+  },
+  {
+    id: 'orb',
+    title: 'IRIDESCENT ORB',
+    category: 'Creative Development / WebGL Experiment',
+    url: base + 'creative-portfolio/',
+    color: '#181323',
+    atmosphere: 'prism',
+    description:
+      'WebGL-эксперимент с преломлением света. Сферу можно вращать и переключать между перламутром, хромом и призмой. При прокрутке камера проходит сквозь поверхность.',
+    frames: [
+      ['hero', 'Edition II'],
+      ['chrome', 'Chrome'],
+      ['prism', 'Prism'],
+      ['zoom', 'Погружение'],
+    ],
   },
 ]
-
-export const showreel: Asset[][] = [
-  ['orb-transformation', 'noir-hero', 'orb-rebirth', 'noir-rhythm'],
-  ['noir-film', 'orb-preview', 'noir-craft', 'orb-immersion'],
+export const media = (name: string) => import.meta.env.BASE_URL + 'edition/' + name
+export const photo = (name: string) => media(name + '.webp')
+export type ReelItem = { name: string; alt: string; kind: 'film' | 'mobile' | 'crop' | 'screen' }
+export const showreel: ReelItem[][] = [
+  [
+    { name: 'spectre', kind: 'film', alt: 'SPECTRE — сравнение до и после полировки' },
+    { name: 'noir-mobile', kind: 'mobile', alt: 'Мобильная витрина NOIR' },
+    { name: 'tish', kind: 'film', alt: 'Тишь — утренняя прогулка у воды' },
+    { name: 'noir-pour', kind: 'crop', alt: 'NOIR — приготовление кофе крупным планом' },
+    { name: 'noir-craft', kind: 'screen', alt: 'NOIR — три грани ремесла' },
+  ],
+  [
+    { name: 'tish-gallery', kind: 'screen', alt: 'Сосны и горизонт с террасы' },
+    { name: 'orb', kind: 'film', alt: 'IRIDESCENT ORB — смена материалов' },
+    { name: 'spectre-mobile', kind: 'mobile', alt: 'Мобильная версия SPECTRE' },
+    { name: 'noir', kind: 'film', alt: 'Освещение кофейни в разное время суток' },
+    { name: 'spectre-collection', kind: 'crop', alt: 'Автомобили в коллекции SPECTRE' },
+  ],
 ]

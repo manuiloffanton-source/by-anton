@@ -4,7 +4,7 @@ export function SelectedWork() {
   return (
     <section id="work">
       <header className="sectionHead">
-        <ScrollReveal>
+        <ScrollReveal distance={16}>
           <h2 lang="en">
             SELECTED <span className="light">WORK.</span>
           </h2>

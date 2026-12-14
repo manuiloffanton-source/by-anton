@@ -12,8 +12,12 @@ export function MaskedText({
   return (
     <span className={'mask ' + (className ?? '')}>
       <motion.span
-        initial={reduced ? false : { y: '110%' }}
-        animate={{ y: show || reduced ? '0%' : '110%' }}
+        initial={reduced ? false : { y: '78%', x: '-3%', clipPath: 'polygon(0 0,0% 0,0% 100%,0 100%)' }}
+        animate={
+          show || reduced
+            ? { y: '0%', x: '0%', clipPath: 'polygon(0 0,114% 0,100% 100%,0 100%)' }
+            : { y: '78%', x: '-3%', clipPath: 'polygon(0 0,0% 0,0% 100%,0 100%)' }
+        }
         transition={{ duration: reduced ? 0 : 1, delay: reduced ? 0 : delay, ease: [0.16, 0.85, 0.25, 1] }}
       >
         {children}
