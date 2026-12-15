@@ -385,17 +385,17 @@ a:hover .arrow {
 .projectInner.pale {
   color: #151c14;
 }
-.projectInner:is(.tish, .orb) {
+.projectInner:is(.tish, .orb, .runway) {
   grid-template-columns: 64% 32%;
 }
-.projectInner:is(.tish, .orb) .atmosphere {
+.projectInner:is(.tish, .orb, .runway) .atmosphere {
   mask-image: linear-gradient(90deg, black, #0007 37%, transparent 87%);
 }
-.projectInner:is(.tish, .orb) .previews {
+.projectInner:is(.tish, .orb, .runway) .previews {
   grid-column: 1;
   justify-self: start;
 }
-.projectInner:is(.tish, .orb) :is(.projectHeading, .projectText) {
+.projectInner:is(.tish, .orb, .runway) :is(.projectHeading, .projectText) {
   grid-column: 2;
 }
 .projectHeading {
@@ -511,7 +511,7 @@ a:hover .arrow {
   background: #080808;
   overflow: clip;
 }
-.display img {
+.display video, .display img {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -775,7 +775,7 @@ footer a {
     min-height: 0;
   }
   .projectInner,
-  .projectInner:is(.tish, .orb) {
+  .projectInner:is(.tish, .orb, .runway) {
     padding: clamp(28px, 5svh, 72px) var(--pad);
     display: flex;
     flex-direction: column;
@@ -791,7 +791,7 @@ footer a {
     width: 100%;
   }
   .projectInner .atmosphere,
-  .projectInner:is(.tish, .orb) .atmosphere {
+  .projectInner:is(.tish, .orb, .runway) .atmosphere {
     mask-image: linear-gradient(transparent, black 43%, transparent 82%);
   }
   .orb .atmosphere img {
@@ -946,4 +946,13 @@ footer a {
   #services li:hover svg {
     scale: 1;
   }
+}
+
+.halden .atmosphere img {opacity:.5;object-position:center bottom}
+.runway .atmosphere img {opacity:.15;scale:2.4}
+.blendy .atmosphere img {opacity:.42}
+.display video {inset:0;pointer-events:none}
+@media(min-width: 901px) and (min-height: 700px) {
+  .project {height: min(100svh, max(76svh, 52vw))}
+  .projectInner {height:100%}
 }

@@ -1,6 +1,6 @@
 {
   "name": "anton-studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "by ANTON. Independent digital studio",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5187 --strictPort",

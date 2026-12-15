@@ -1,0 +1,147 @@
+{
+  "browser": "159.0.8154.59",
+  "desktop": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      2880,
+      1800
+    ],
+    "dpr": 2,
+    "played": [
+      "./edition/runway.mp4",
+      "./edition/halden.mp4",
+      "./edition/blendy.mp4",
+      "./edition/noir.mp4",
+      "./edition/orb.mp4",
+      "./edition/tish.mp4",
+      "./edition/spectre.mp4"
+    ],
+    "playingAtEnd": 0,
+    "overflow": 0,
+    "footerVisible": true,
+    "frameMs": {
+      "p95": 16.700000000000728,
+      "p99": 16.80000000000109
+    },
+    "avgFPS": 59.4911376955622,
+    "samples": [
+      {
+        "section": "transition",
+        "fps": 60.00292697204741,
+        "p95": 16.799999999999727,
+        "p99": 16.800000000000182,
+        "intervals": 205,
+        "duration": 3416.5000000000005
+      },
+      {
+        "section": "reel",
+        "fps": 59.68546706246447,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "intervals": 189,
+        "duration": 3166.6000000000004
+      },
+      {
+        "section": "about",
+        "fps": 60.00320872773945,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "intervals": 187,
+        "duration": 3116.5
+      },
+      {
+        "section": "work",
+        "fps": 59.088351153629716,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "intervals": 840,
+        "duration": 14216
+      },
+      {
+        "section": "servicesContact",
+        "fps": 59.81722514538909,
+        "p95": 16.700000000000728,
+        "p99": 16.799999999999272,
+        "intervals": 324,
+        "duration": 5416.5
+      }
+    ],
+    "peakVideo": 2,
+    "errors": []
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      1170,
+      2532
+    ],
+    "dpr": 3,
+    "played": [
+      "./edition/halden.mp4",
+      "./edition/blendy.mp4",
+      "./edition/runway.mp4",
+      "./edition/noir.mp4",
+      "./edition/orb.mp4",
+      "./edition/tish.mp4",
+      "./edition/spectre.mp4"
+    ],
+    "playingAtEnd": 0,
+    "overflow": 0,
+    "footerVisible": true,
+    "frameMs": {
+      "p95": 16.700000000000728,
+      "p99": 16.80000000000109
+    },
+    "avgFPS": 59.934133818806636,
+    "samples": [
+      {
+        "section": "transition",
+        "fps": 60.0011707545513,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "intervals": 205,
+        "duration": 3416.6000000000004
+      },
+      {
+        "section": "reel",
+        "fps": 59.687351965892944,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "intervals": 189,
+        "duration": 3166.5
+      },
+      {
+        "section": "about",
+        "fps": 60.00320872773945,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "intervals": 187,
+        "duration": 3116.5
+      },
+      {
+        "section": "work",
+        "fps": 60.00239165453254,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "intervals": 853,
+        "duration": 14216.1
+      },
+      {
+        "section": "servicesContact",
+        "fps": 59.81722514538909,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "intervals": 324,
+        "duration": 5416.5
+      }
+    ],
+    "peakVideo": 1,
+    "errors": []
+  }
+}

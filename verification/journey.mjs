@@ -32,7 +32,7 @@ for (const mobile of [false, true]) {
       document.documentElement.scrollHeight - innerHeight,
     ]
     const phases = ['transition', 'reel', 'about', 'work', 'servicesContact']
-    const ms = [3400, 3150, 3100, 8200, 5400]
+    const ms = [3400, 3150, 3100, 14200, 5400]
     const frame = () => new Promise(requestAnimationFrame)
     const samples = [],
       all = []

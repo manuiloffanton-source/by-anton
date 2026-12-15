@@ -34,6 +34,24 @@ export interface Project {
 const base = 'https://manuiloffanton-source.github.io/'
 export const projects: Project[] = [
   {
+    id: 'halden', title: 'HALDEN PEAKS', category: 'Luxury Real Estate / Cinematic Experience',
+    url: base + 'halden-peaks/', color: '#101e38', atmosphere: '3',
+    description: 'Концепт горных резиденций. Прокрутка ведёт камеру от заснеженных склонов через лобби и стеклянные фасады к бассейну на крыше.',
+    frames: [['hero','Полёт к башне'],['1','Лобби'],['2','Фасад'],['3','Бассейн']],
+  },
+  {
+    id: 'runway', title: 'RUNWAY', category: 'Fashion / Interactive E-commerce Concept',
+    url: base + 'runway-lookbook/', color: '#e9e9e7', light: true, atmosphere: '1',
+    description: 'Независимый концепт по референсу, без участия Nike. Свайп вращает карусель образов. По меткам можно изучить вещи, выбрать размер и собрать локальную демо-корзину.',
+    frames: [['hero','Подиум'],['look','Детали образа'],['2','Размер'],['cart','Демо-корзина']],
+  },
+  {
+    id: 'blendy', title: 'BLENDY', category: 'Product Design / Interactive Experience',
+    url: base + 'blendy/', color: '#dfcfef', light: true, atmosphere: '3',
+    description: 'Учебный концепт по референсу. Четыре вкуса сменяют друг друга по свайпу или клику. Фрукты, бутылка и крупные буквы движутся с разной скоростью, создавая глубину.',
+    frames: [['hero','Ягоды'],['1','Киви'],['2','Банан'],['3','Клубника']],
+  },
+  {
     id: 'noir',
     title: 'NOIR COFFEE',
     category: 'Specialty Coffee / Website Design & Development',
@@ -47,6 +65,22 @@ export const projects: Project[] = [
       ['pour', 'Витрина'],
       ['craft', 'Ремесло'],
       ['evening', 'Ритм дня'],
+    ],
+  },
+  {
+    id: 'orb',
+    title: 'IRIDESCENT ORB',
+    category: 'Creative Development / WebGL Experiment',
+    url: base + 'creative-portfolio/',
+    color: '#181323',
+    atmosphere: 'prism',
+    description:
+      'WebGL-эксперимент с преломлением света. Сферу можно вращать и переключать между перламутром, хромом и призмой. При прокрутке камера проходит сквозь поверхность.',
+    frames: [
+      ['hero', 'Edition II'],
+      ['chrome', 'Chrome'],
+      ['prism', 'Prism'],
+      ['zoom', 'Погружение'],
     ],
   },
   {
@@ -82,39 +116,23 @@ export const projects: Project[] = [
       ['case', 'Porsche 911'],
     ],
   },
-  {
-    id: 'orb',
-    title: 'IRIDESCENT ORB',
-    category: 'Creative Development / WebGL Experiment',
-    url: base + 'creative-portfolio/',
-    color: '#181323',
-    atmosphere: 'prism',
-    description:
-      'WebGL-эксперимент с преломлением света. Сферу можно вращать и переключать между перламутром, хромом и призмой. При прокрутке камера проходит сквозь поверхность.',
-    frames: [
-      ['hero', 'Edition II'],
-      ['chrome', 'Chrome'],
-      ['prism', 'Prism'],
-      ['zoom', 'Погружение'],
-    ],
-  },
 ]
 export const media = (name: string) => import.meta.env.BASE_URL + 'edition/' + name
 export const photo = (name: string) => media(name + '.webp')
 export type ReelItem = { name: string; alt: string; kind: 'film' | 'mobile' | 'crop' | 'screen' }
 export const showreel: ReelItem[][] = [
   [
-    { name: 'spectre', kind: 'film', alt: 'SPECTRE — сравнение до и после полировки' },
-    { name: 'noir-mobile', kind: 'mobile', alt: 'Мобильная витрина NOIR' },
-    { name: 'tish', kind: 'film', alt: 'Тишь — утренняя прогулка у воды' },
-    { name: 'noir-pour', kind: 'crop', alt: 'NOIR — приготовление кофе крупным планом' },
-    { name: 'noir-craft', kind: 'screen', alt: 'NOIR — три грани ремесла' },
+    {name:'spectre-collection',kind:'screen',alt:'Коллекция SPECTRE'},
+    {name:'noir-mobile',kind:'mobile',alt:'NOIR на смартфоне'},
+    {name:'halden',kind:'film',alt:'Полёт к резиденциям HALDEN PEAKS'},
+    {name:'runway-look',kind:'crop',alt:'Метки на образе RUNWAY'},
+    {name:'tish-gallery',kind:'screen',alt:'Терраса дома Тишь'},
   ],
   [
-    { name: 'tish-gallery', kind: 'screen', alt: 'Сосны и горизонт с террасы' },
-    { name: 'orb', kind: 'film', alt: 'IRIDESCENT ORB — смена материалов' },
-    { name: 'spectre-mobile', kind: 'mobile', alt: 'Мобильная версия SPECTRE' },
-    { name: 'noir', kind: 'film', alt: 'Освещение кофейни в разное время суток' },
-    { name: 'spectre-collection', kind: 'crop', alt: 'Автомобили в коллекции SPECTRE' },
+    {name:'tish-material',kind:'screen',alt:'Материалы фасада'},
+    {name:'blendy',kind:'film',alt:'Четыре вкуса BLENDY'},
+    {name:'orb-mobile',kind:'mobile',alt:'Сфера на смартфоне'},
+    {name:'runway',kind:'film',alt:'RUNWAY — независимый концепт, выбор размера'},
+    {name:'noir-pour',kind:'crop',alt:'Приготовление кофе'},
   ],
 ]

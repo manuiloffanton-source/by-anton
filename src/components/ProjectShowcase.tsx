@@ -1,7 +1,7 @@
 import { useReducedMotion } from '../responsive'
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useEffect, useState, type ReactNode } from 'react'
 import { useScroll, useTransform, motion, type MotionValue, AnimatePresence } from 'motion/react'
-import { projects, photo, type Project } from '../content'
+import { projects, media, photo, type Project } from '../content'
 import { AnimatedCounter, MagneticInteraction, number } from './Motion'
 import { Arrow } from './HeroExperience'
 
@@ -62,6 +62,10 @@ function Gallery({ q, p }: { q: Project; p: MotionValue<number> }) {
               loading={active ? 'eager' : 'lazy'}
             />
           </AnimatePresence>
+          {!active && !reduced && (
+            <video muted playsInline loop preload="none" aria-hidden="true"
+              data-url={media(q.id + '.mp4')} poster={photo(q.id + '-poster')} />
+          )}
         </motion.div>
         <motion.div
           className="phone"
@@ -138,8 +142,45 @@ function ProjectLayout({
   )
 }
 export function ProjectShowcase() {
+  const stack = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = stack.current!
+    const markers = Array.from(root.querySelectorAll('.marker'))
+    let current: HTMLVideoElement | null = null
+    function sync() {
+      let next: HTMLVideoElement | null = null
+      if (!document.hidden && root.getBoundingClientRect().bottom > innerHeight * .35) {
+        for (const marker of markers) {
+          if (marker.getBoundingClientRect().top > innerHeight * .45) break
+          next = marker.nextElementSibling!.querySelector('video')
+        }
+        const rect = next?.getBoundingClientRect()
+        if (rect && (rect.top >= innerHeight || rect.bottom <= 0)) next = null
+      }
+      if (current === next) return
+      current?.pause()
+      current = next
+      if (next) {
+        if (!next.hasAttribute('src')) next.src = next.dataset.url!
+        void next.play().catch(() => {})
+      }
+    }
+    const observer = new MutationObserver(sync)
+    observer.observe(root, {childList:true, subtree:true})
+    window.addEventListener('scroll', sync, {passive:true})
+    window.addEventListener('resize', sync)
+    document.addEventListener('visibilitychange', sync)
+    sync()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+      document.removeEventListener('visibilitychange', sync)
+      current?.pause()
+    }
+  }, [])
   return (
-    <div className="stack">
+    <div className="stack" ref={stack}>
       {projects.map((q, index) => (
         <StickyProject key={q.id} index={index}>
           {(p) => <ProjectLayout project={q} index={index} p={p} />}
