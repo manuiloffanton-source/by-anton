@@ -956,3 +956,193 @@ footer a {
   .project {height: min(100svh, max(76svh, 52vw))}
   .projectInner {height:100%}
 }
+
+.heroContact {
+  position: absolute;
+  right: max(var(--pad), env(safe-area-inset-right));
+  top: calc(max(5.7svh, env(safe-area-inset-top)) + max(13px, 1.24vw) - 22px);
+  font-size: clamp(15px, 1.16vw, 24px);
+}
+.heroContact a,
+.footerLinks a,
+.maxDialog a,
+.channel a span:last-child {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: center;
+  min-height: 44px;
+}
+:is(.heroContact, .footerLinks, .maxDialog, .channel) a svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.28s;
+}
+:is(.heroContact, .footerLinks, .maxDialog, .channel) a:hover svg {
+  transform: translateY(0.2em);
+}
+.heroContact a:focus-visible {
+  outline-offset: -2px;
+}
+#contact {
+  padding-block: clamp(64px, 6vw, 150px);
+}
+#contact .closing {
+  width: min(90%, 26em);
+  margin-top: 3vw;
+}
+.closing p + p {
+  max-width: 31em;
+}
+.discuss {
+  margin-top: 1.55em;
+  line-height: 1.25;
+  gap: 1.3em;
+}
+.discuss:hover {
+  background: #fff;
+}
+.channels {
+  width: min(56vw, 1000px);
+  margin-top: clamp(32px, 3.8vw, 88px);
+}
+.channel {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #ffffff47;
+  position: relative;
+}
+.channel:last-child {
+  border-bottom: 1px solid #ffffff47;
+}
+.channel a {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 32% auto;
+  align-items: center;
+  min-height: clamp(68px, 5.3vw, 106px);
+  font-size: clamp(18px, 1.82vw, 38px);
+  letter-spacing: -0.043em;
+}
+.channel a span:first-child {
+  font-size: clamp(14px, 1.05vw, 22px);
+  color: #bdbdc2;
+  letter-spacing: -0.015em;
+}
+.channel button,
+.maxDialog button {
+  cursor: pointer;
+  min-height: 46px;
+  min-width: 46px;
+  color: #c5c5c8;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.channel button:hover,
+.maxDialog button:hover {
+  color: white;
+  background: #ffffff12;
+}
+.channel :focus-visible {
+  outline: 1px solid white;
+  outline-offset: -2px;
+}
+.copyContact {
+  display: grid;
+  place-items: center;
+}
+.copyContact svg {
+  width: 20px;
+}
+.copyContact span:not(:empty) {
+  position: absolute;
+  right: 50px;
+  background: #131313;
+  color: white;
+  font-size: 13px;
+  border-radius: 20px;
+  padding: 7px 12px;
+  pointer-events: none;
+}
+.qrOpen {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.maxDialog {
+  margin: auto;
+  background: #111;
+  color: #fff;
+  width: min(88vw, 390px, 60svh);
+  border: 1px solid #ffffff30;
+}
+.maxDialog::backdrop {
+  background: #000c;
+}
+.maxDialog img {
+  width: 100%;
+}
+.maxDialog button,
+.maxDialog a {
+  width: 100%;
+  justify-content: center;
+  min-height: 50px;
+}
+body:has(.maxDialog[open]) {
+  overflow: hidden;
+}
+.footerLinks {
+  margin-left: auto;
+  display: flex;
+  gap: 2.4vw;
+}
+.footerLinks a {
+  margin: 0;
+}
+@media (max-aspect-ratio: 10/11) and (orientation: portrait), (max-width: 760px) {
+  .heroContact {
+    top: calc(max(3.8svh, env(safe-area-inset-top)) - 9px);
+  }
+  #contact {
+    padding-block: 15vw 51vw;
+  }
+  #contact .closing {
+    margin-top: 9vw;
+    width: 100%;
+  }
+  .discuss {
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.15em 1.35em;
+  }
+  .closing .magnetic,
+  .channels {
+    width: 100%;
+  }
+  .channel a {
+    grid-template-columns: 1fr;
+    padding: 12px 0;
+    line-height: 1.2;
+    font-size: clamp(18px, 5.4vw, 27px);
+  }
+  .channel a span:last-child {
+    min-height: 32px;
+  }
+  .coda {
+    bottom: -65vw;
+    mask-image: linear-gradient(transparent, #000 38%);
+  }
+  .footerLinks {
+    grid-column: 1/-1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 12px;
+    gap: 0;
+  }
+  .footerLinks a {
+    grid-area: auto;
+  }
+  .footerLinks a:nth-child(even) {
+    justify-self: end;
+  }
+}

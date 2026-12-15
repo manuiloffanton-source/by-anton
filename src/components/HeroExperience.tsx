@@ -95,6 +95,13 @@ export function HeroExperience() {
               <Signature />
             </MaskedText>
           </div>
+          <div className="heroContact">
+            <MaskedText show={ready} delay={0.66}>
+              <a href="#contact">
+                Связаться <Arrow rotate={-135} />
+              </a>
+            </MaskedText>
+          </div>
           <div className="heroCopy">
             <h1 lang="en">
               <MaskedText show={ready} delay={0.92}>

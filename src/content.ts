@@ -1,7 +1,11 @@
-export const contact: { telegram: string; email: string; socials: { label: string; href: string }[] } = {
-  telegram: '', // https://t.me/…
-  email: '',
-  socials: [],
+export const contact = {
+  telegram: { label: 'Telegram', value: '@menweruu', href: 'https://t.me/menweruu' },
+  max: {
+    label: 'MAX', value: 'Открыть профиль',
+    href: 'https://max.ru/u/f9LHodD0cOLql0XqFHU2CyPb4tihaCt_FnwF284afG6usxf8rvYeCfl26pw',
+    qr: import.meta.env.BASE_URL + 'max-qr.jpeg',
+  },
+  phone: { label: 'Телефон', value: '+7 (902) 565-14-12', href: 'tel:+79025651412' },
 }
 export const services = [
   [
